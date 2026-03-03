@@ -1,0 +1,21 @@
+current directory: /home/sleep/Racing/vendor/bundle/ruby/3.2.0/gems/websocket-driver-0.8.0/ext/websocket-driver
+/usr/bin/ruby3.2 -I/usr/lib/ruby/vendor_ruby extconf.rb
+creating Makefile
+
+current directory: /home/sleep/Racing/vendor/bundle/ruby/3.2.0/gems/websocket-driver-0.8.0/ext/websocket-driver
+make DESTDIR\= sitearchdir\=./.gem.20260304-212433-91d9vb sitelibdir\=./.gem.20260304-212433-91d9vb clean
+
+current directory: /home/sleep/Racing/vendor/bundle/ruby/3.2.0/gems/websocket-driver-0.8.0/ext/websocket-driver
+make DESTDIR\= sitearchdir\=./.gem.20260304-212433-91d9vb sitelibdir\=./.gem.20260304-212433-91d9vb
+compiling websocket_mask.c
+linking shared-object websocket_mask.so
+
+current directory: /home/sleep/Racing/vendor/bundle/ruby/3.2.0/gems/websocket-driver-0.8.0/ext/websocket-driver
+make DESTDIR\= sitearchdir\=./.gem.20260304-212433-91d9vb sitelibdir\=./.gem.20260304-212433-91d9vb install
+make: Warning: File 'Makefile' has modification time 0.18 s in the future
+linking shared-object websocket_mask.so
+/usr/bin/install -c -m 0755 websocket_mask.so ./.gem.20260304-212433-91d9vb
+make: warning:  Clock skew detected.  Your build may be incomplete.
+
+current directory: /home/sleep/Racing/vendor/bundle/ruby/3.2.0/gems/websocket-driver-0.8.0/ext/websocket-driver
+make DESTDIR\= sitearchdir\=./.gem.20260304-212433-91d9vb sitelibdir\=./.gem.20260304-212433-91d9vb clean

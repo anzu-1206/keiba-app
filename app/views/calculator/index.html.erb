@@ -1,0 +1,153 @@
+<div class="container">
+  <h1>🏇 3連単フォーメーション</h1>
+
+  <div class="row-section" id="row-1">
+    <h3>1着</h3>
+    <div class="horse-grid">
+      <% (1..18).each do |num| %>
+        <button type="button" class="horse-btn" data-horse="<%= num %>"><%= num %></button>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="row-section" id="row-2">
+    <h3>2着</h3>
+    <div class="horse-grid">
+      <% (1..18).each do |num| %>
+        <button type="button" class="horse-btn" data-horse="<%= num %>"><%= num %></button>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="row-section" id="row-3">
+    <h3>3着</h3>
+    <div class="horse-grid">
+      <% (1..18).each do |num| %>
+        <button type="button" class="horse-btn" data-horse="<%= num %>"><%= num %></button>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="save-area">
+    <%= form_with url: calculator_save_path, local: true do |f| %>
+      <%= f.text_field :name, placeholder: "レース名 (例: 有馬記念)", required: true, class: "input-name" %>
+      <%= f.hidden_field :count, id: "hidden-count" %>
+      <%= f.hidden_field :amount, id: "hidden-amount" %>
+      <%= f.hidden_field :pattern_data, id: "hidden-pattern" %>
+      <%= f.submit "買い目を保存する", class: "save-btn" %>
+    <% end %>
+  </div>
+
+  <div class="history-area">
+    <h2>📝 保存した履歴</h2>
+    <% if @histories.present? %>
+      <ul class="history-list">
+        <% @histories.each do |history| %>
+          <li class="history-item">
+            <div class="h-title"><%= history.name %></div>
+            <div class="h-detail">
+              <span class="h-count"><%= history.count %>点</span>
+              <span class="h-amount"><%= history.amount.to_fs(:delimited) %>円</span>
+            </div>
+            <div class="h-date"><%= history.created_at.strftime("%Y/%m/%d %H:%M") %></div>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <p style="text-align:center; color:#999;">まだ履歴はありません</p>
+    <% end %>
+  </div>
+
+</div>
+
+<div class="result-area">
+  <button type="button" id="clear-btn" class="clear-btn">🗑️ 全クリア</button>
+  <div class="result-text">
+    <span id="total-count">0</span> 点 / <span id="total-amount">0</span> 円
+  </div>
+</div>
+
+<script>
+  $(document).ready(function() {
+    
+    // ボタンクリック
+    $('.horse-btn').on('click', function() {
+      $(this).toggleClass('active');
+      calculate();
+    });
+
+    // クリアボタン
+    $('#clear-btn').on('click', function() {
+      $('.horse-btn').removeClass('active');
+      calculate();
+    });
+
+    // 計算ロジック
+    function calculate() {
+      let row1 = getSelected('#row-1');
+      let row2 = getSelected('#row-2');
+      let row3 = getSelected('#row-3');
+      let count = 0;
+
+      $.each(row1, function(i, h1) {
+        $.each(row2, function(j, h2) {
+          if (h1 == h2) return; 
+          $.each(row3, function(k, h3) {
+            if (h1 == h3 || h2 == h3) return;
+            count++;
+          });
+        });
+      });
+
+      // 画面更新
+      $('#total-count').text(count);
+      $('#total-amount').text((count * 100).toLocaleString());
+
+      // フォーム更新
+      $('#hidden-count').val(count);
+      $('#hidden-amount').val(count * 100);
+      let pattern = { 1: row1, 2: row2, 3: row3 };
+      $('#hidden-pattern').val(JSON.stringify(pattern));
+    }
+
+    function getSelected(id) {
+      let list = [];
+      $(id).find('.horse-btn.active').each(function() {
+        list.push($(this).data('horse'));
+      });
+      return list;
+    }
+  });
+</script>
+
+<style>
+  /* 基本設定 */
+  body { margin: 0; padding: 0; background: #f4f4f4; color: #333; }
+  .container { max-width: 600px; margin: 0 auto; padding: 20px; padding-bottom: 120px; font-family: sans-serif; }
+  
+  /* 馬番セクション */
+  .row-section { background: white; padding: 15px; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+  .row-section h3 { margin-top: 0; border-left: 5px solid #2a9d8f; padding-left: 10px; font-size: 1.1rem; }
+  .horse-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; }
+  .horse-btn { padding: 12px 0; background: #f8f9fa; border: 1px solid #ddd; cursor: pointer; border-radius: 4px; font-weight: bold; width: 100%; font-size: 1rem; }
+  .horse-btn.active { background: #e63946; color: white; border-color: #d62828; }
+
+  /* 保存フォーム */
+  .save-area { background: #fff; padding: 15px; border-radius: 8px; margin-bottom: 30px; }
+  .input-name { width: 100%; padding: 12px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; font-size: 1rem; }
+  .save-btn { width: 100%; padding: 12px; background: #264653; color: white; border: none; border-radius: 6px; font-size: 1.1em; font-weight: bold; cursor: pointer; }
+
+  /* 履歴リストのデザイン */
+  .history-area h2 { font-size: 1.2rem; border-bottom: 2px solid #ddd; padding-bottom: 5px; margin-bottom: 15px; }
+  .history-list { list-style: none; padding: 0; margin: 0; }
+  .history-item { background: white; border-bottom: 1px solid #eee; padding: 15px; margin-bottom: 10px; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+  .h-title { font-weight: bold; font-size: 1.1rem; margin-bottom: 5px; color: #264653; }
+  .h-detail { font-size: 1.2rem; color: #e76f51; font-weight: bold; display: flex; justify-content: space-between; align-items: center; }
+  .h-date { font-size: 0.8rem; color: #999; margin-top: 5px; text-align: right; }
+
+  /* フッター */
+  .result-area { position: fixed; bottom: 0; left: 0; width: 100%; background: #222; color: white; padding: 15px 20px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; z-index: 1000; box-shadow: 0 -2px 10px rgba(0,0,0,0.2); }
+  .result-text { font-size: 1.1em; font-weight: bold; }
+  .result-text span { color: #f4a261; font-size: 1.3em; margin: 0 5px; }
+  .clear-btn { background: #555; color: white; border: 1px solid #444; padding: 8px 12px; border-radius: 4px; cursor: pointer; }
+</style>

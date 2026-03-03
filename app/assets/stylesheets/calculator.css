@@ -1,0 +1,142 @@
+/* 全体の基本設定 */
+.container {
+    width: 95%;
+    max-width: 800px;
+    margin: 0 auto;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    padding-bottom: 120px; /* 下部固定バーの分だけ余白を空ける */
+}
+
+h1 {
+    font-size: 1.5rem;
+    text-align: center;
+    margin: 20px 0;
+    color: #333;
+}
+
+/* 各着順のセクション */
+.row-section {
+    background: #fff;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.row-section h3 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+    border-left: 5px solid #2a9d8f;
+    padding-left: 10px;
+}
+
+/* グリッドレイアウト（馬番ボタン） */
+.horse-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr); /* 基本は6列 */
+    gap: 8px;
+}
+
+/* 馬番ボタンのデザイン */
+.horse-btn {
+    width: 100%;
+    aspect-ratio: 1 / 1; /* 正方形を維持 */
+    border: 1px solid #ddd;
+    background-color: #f8f9fa;
+    cursor: pointer;
+    border-radius: 6px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #555;
+    transition: all 0.2s;
+    
+    /* スマホでのタップ遅延をなくす */
+    touch-action: manipulation; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 選択された時の色 */
+.horse-btn.active {
+    background-color: #e63946;
+    color: white;
+    border-color: #d62828;
+    transform: scale(1.05); /* 押した時に少し大きく */
+    box-shadow: 0 2px 4px rgba(230, 57, 70, 0.4);
+}
+
+/* スマホ用のレスポンシブ設定 (画面幅が600px以下の場合) */
+@media (max-width: 600px) {
+    .horse-grid {
+        /* スマホでも6列維持（マークシート感覚）だが、隙間を狭くする */
+        gap: 5px; 
+        /* もしボタンが小さすぎる場合は以下を有効にして3列にするのもアリ */
+        /* grid-template-columns: repeat(3, 1fr); */
+    }
+
+    .horse-btn {
+        font-size: 1rem; /* 少し文字を小さく */
+    }
+}
+
+/* 結果表示エリア（スマホ対応：下部固定） */
+.result-area {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(42, 157, 143, 0.95); /* 半透明の緑 */
+    color: white;
+    padding: 15px 20px;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between; /* 点数と金額を左右に配置 */
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.result-area p {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+.result-area span {
+    font-size: 1.4rem;
+    color: #ffddd2;
+}
+
+/* 入力フォーム周り */
+input[type="text"] {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+
+.save-btn {
+    width: 100%;
+    padding: 15px;
+    background: #264653;
+    color: white;
+    border: none;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+/* 履歴エリア */
+.history-area {
+    margin-top: 30px;
+    padding: 15px;
+    background: #f1f1f1;
+    border-radius: 8px;
+}
